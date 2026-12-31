@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROHISLABS · Access Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#174b38;--green2:#23684d;--bg:#f4f7f4;--ink:#18251e;--muted:#718078;--line:#e1e9e2;--white:#fff;--gold:#e4bd62;--red:#b8463d;--shadow:0 18px 50px #183b2510}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}button{font:inherit;cursor:pointer}.shell{max-width:1180px;margin:auto;padding:28px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font:800 16px Manrope}.brand strong{font:800 18px Manrope}.brand small{display:block;color:var(--muted);margin-top:2px}.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;color:var(--muted)}h1,h2{font-family:Manrope;margin:0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.2px}h2{font-size:17px}.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:22px 0}.intro p{color:var(--muted);margin:7px 0 0}.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--green);color:#fff}.btn:hover{filter:brightness(1.08)}.btn.light{background:#edf3ee;color:var(--green)}.btn.red{background:#fff0ef;color:var(--red)}.btn:disabled{opacity:.5;cursor:wait}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:18px}.stat span{color:var(--muted);font-size:12px;font-weight:700}.stat b{display:block;font:800 30px Manrope;margin-top:8px}.panel{overflow:hidden}.panelhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.tabs{display:flex;gap:7px}.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;color:var(--muted);font-weight:700}.tab.active{background:var(--green);border-color:var(--green);color:#fff}.list{padding:0 18px}.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:17px 2px;border-bottom:1px solid var(--line);align-items:center}.item:last-child{border:0}.person{display:flex;gap:12px;align-items:center;min-width:0}.avatar{width:40px;height:40px;border-radius:13px;background:#eaf2ec;color:var(--green);display:grid;place-items:center;font-weight:800;flex:none}.person b{display:block;overflow-wrap:anywhere}.person small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:6px}.actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.badge{display:inline-flex;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800;background:#fff4dc;color:#8a6416}.badge.ok{background:#e8f5ec;color:#236344}.badge.no{background:#fff0ef;color:#a13e37}.empty,.notice{padding:28px;text-align:center;color:var(--muted)}.notice{background:#fff8e8;border:1px solid #f1dfb5;border-radius:13px;text-align:left;margin:16px 0;font-size:13px;line-height:1.6}.login{max-width:440px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}.login p{color:var(--muted);line-height:1.6}.login .btn{width:100%;margin-top:14px}.error{color:var(--red);white-space:pre-wrap;margin-top:12px}.hidden{display:none!important}.foot{color:var(--muted);font-size:12px;margin-top:18px}@media(max-width:700px){.shell{padding:18px 14px 40px}.grid{grid-template-columns:1fr 1fr}.intro{align-items:start;flex-direction:column}.panelhead{align-items:flex-start;flex-direction:column}.item{grid-template-columns:1fr}.actions{justify-content:flex-start}.top{align-items:flex-start}.pill{max-width:55%;overflow-wrap:anywhere}}@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="loginView" class="login">
+  <div class="brand"><div class="mark">RL</div><div><strong>ROHISLABS</strong><small>Access Control Center</small></div></div>
+  <h1 style="margin-top:28px">Administrator sign in</h1>
+  <p>Masuk menggunakan akun Google administrator yang UID-nya sudah dimasukkan ke file ini dan Firestore Rules.</p>
+  <button id="loginBtn" class="btn">Masuk dengan Google</button><div id="loginError" class="error"></div>
+</div>
+<div id="appView" class="hidden">
+ <div class="shell">
+  <header class="top"><div class="brand"><div class="mark">RL</div><div><strong>ROHISLABS</strong><small>Access Control Center</small></div></div><div class="row"><span id="adminEmail" class="pill"></span><button id="logoutBtn" class="btn light">Keluar</button></div></header>
+  <div class="intro"><div><h1>Manajemen akses</h1><p>Kelola permintaan akun dan perangkat yang boleh membuka ROHISLABS.</p></div><button id="refreshBtn" class="btn light">↻ Perbarui data</button></div>
+  <div class="notice"><b>Catatan keamanan:</b> Dashboard ini hanya untuk administrator. UID admin harus sama dengan UID di Firestore Rules. Satu akun hanya memiliki satu perangkat aktif pada struktur aplikasi saat ini; menyetujui perangkat baru untuk UID yang sama akan mengganti perangkat yang sebelumnya terdaftar.</div>
+  <section class="grid"><div class="stat"><span>PERMINTAAN MENUNGGU</span><b id="pendingCount">—</b></div><div class="stat"><span>PERANGKAT DISETUJUI</span><b id="approvedCount">—</b></div><div class="stat"><span>AKUN DITOLAK</span><b id="rejectedCount">—</b></div></section>
+  <section class="panel"><div class="panelhead"><h2>Daftar akses</h2><div class="tabs"><button class="tab active" data-tab="pending">Menunggu</button><button class="tab" data-tab="approved">Disetujui</button><button class="tab" data-tab="rejected">Ditolak</button></div></div><div id="list" class="list"><div class="empty">Memuat data…</div></div></section>
+  <p class="foot">ROHISLABS Access Control · Data tersimpan pada Firebase project rohislabs.</p>
+ </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+'use strict';
+// WAJIB: ganti dengan UID akun Google administrator utama.
+const ADMIN_UID = 'il6RAKm82AUXwXATX8X8dfJBL6b2';
+const $ = s => document.querySelector(s);
+let auth, db, currentTab = 'pending', requests = [], grants = [];
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showError(msg){$('#loginError').textContent=msg;}
+function dateText(ts){try{return ts?.toDate?ts.toDate().toLocaleString('id-ID'):''}catch{return ''}}
+function setBusy(btn,busy){btn.disabled=busy;btn.dataset.old ||= btn.textContent;btn.textContent=busy?'Memproses…':btn.dataset.old;}
+async function signIn(){showError('');try{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await auth.signInWithPopup(p)}catch(e){showError((e.code||'')+' '+(e.message||e))}}
+async function loadData(){
+ $('#list').innerHTML='<div class="empty">Memuat data…</div>';
+ try{
+  const [rq,ac]=await Promise.all([db.collection('accessRequests').get(),db.collection('access').get()]);
+  requests=rq.docs.map(d=>({id:d.id,...d.data()})); grants=ac.docs.map(d=>({id:d.id,...d.data()}));
+  requests.sort((a,b)=>(b.requestedAt?.toMillis?.()||0)-(a.requestedAt?.toMillis?.()||0));
+  $('#pendingCount').textContent=requests.filter(x=>x.status==='pending').length;
+  $('#approvedCount').textContent=grants.filter(x=>x.approved===true).length;
+  $('#rejectedCount').textContent=requests.filter(x=>x.status==='rejected').length;
+  render();
+ }catch(e){$('#list').innerHTML=`<div class="empty">Gagal membaca data: ${esc(e.code)}<br>${esc(e.message)}</div>`}
+}
+function render(){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===currentTab));
+ let rows=[];
+ if(currentTab==='pending') rows=requests.filter(x=>x.status==='pending');
+ if(currentTab==='rejected') rows=requests.filter(x=>x.status==='rejected');
+ if(currentTab==='approved') rows=grants.filter(x=>x.approved===true);
+ if(!rows.length){$('#list').innerHTML='<div class="empty">Tidak ada data pada kategori ini.</div>';return}
+ $('#list').innerHTML=rows.map(x=>{
+  const approved=currentTab==='approved'; const uid=x.uid||x.id; const email=x.email||'Email tidak tersedia'; const name=x.displayName||email; const device=x.deviceId||'Device ID tidak tersedia';
+  const when=dateText(x.requestedAt||x.approvedAt);
+  let buttons='';
+  if(currentTab==='pending') buttons=`<button class="btn" data-action="approve" data-id="${esc(x.id)}">Setujui perangkat</button><button class="btn red" data-action="reject" data-id="${esc(x.id)}">Tolak</button>`;
+  if(approved) buttons=`<button class="btn red" data-action="revoke" data-id="${esc(x.id)}">Cabut akses</button>`;
+  if(currentTab==='rejected') buttons=`<button class="btn light" data-action="approve" data-id="${esc(x.id)}">Setujui</button>`;
+  return `<article class="item"><div class="person"><div class="avatar">${esc((name[0]||'?').toUpperCase())}</div><div><b>${esc(name)}</b><small>${esc(email)}</small><div class="meta">UID: ${esc(uid)}<br>Device ID: ${esc(device)}${when?'<br>Waktu: '+esc(when):''}</div></div></div><div class="actions">${buttons}</div></article>`;
+ }).join('');
+}
+async function approve(id,button){
+ const r=requests.find(x=>x.id===id); if(!r||!r.uid||!r.deviceId){alert('Data permintaan tidak lengkap (UID atau deviceId kosong).');return}
+ if(!confirm(`Setujui ${r.email||r.uid} pada perangkat ini?`))return;setBusy(button,true);
+ try{
+  await db.collection('access').doc(r.uid).set({approved:true,email:r.email||'',deviceId:r.deviceId,approvedAt:firebase.firestore.FieldValue.serverTimestamp(),approvedBy:auth.currentUser.uid});
+  await db.collection('accessRequests').doc(id).update({status:'approved',reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:auth.currentUser.uid});
+  await loadData();
+ }catch(e){alert('Gagal menyetujui: '+e.code+'\n'+e.message);setBusy(button,false)}
+}
+async function reject(id,button){const r=requests.find(x=>x.id===id);if(!r)return;if(!confirm(`Tolak permintaan ${r.email||r.uid}?`))return;setBusy(button,true);try{await db.collection('accessRequests').doc(id).update({status:'rejected',reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:auth.currentUser.uid});await loadData()}catch(e){alert('Gagal menolak: '+e.code+'\n'+e.message);setBusy(button,false)}}
+async function revoke(uid,button){const g=grants.find(x=>x.id===uid);if(!g)return;if(!confirm(`Cabut akses ${g.email||uid}? Pengguna tidak lagi dapat membaca/menulis database setelah pemeriksaan ulang.`))return;setBusy(button,true);try{await db.collection('access').doc(uid).delete();await loadData()}catch(e){alert('Gagal mencabut akses: '+e.code+'\n'+e.message);setBusy(button,false)}}
+function init(){
+ if(!window.FIREBASE_CONFIG?.projectId){showError('config.js tidak ditemukan atau projectId kosong.');return}
+ if(!firebase.apps.length)firebase.initializeApp(window.FIREBASE_CONFIG);
+ auth=firebase.auth();db=firebase.firestore();
+ $('#loginBtn').onclick=signIn;$('#logoutBtn').onclick=()=>auth.signOut();$('#refreshBtn').onclick=loadData;
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;render()});
+ $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const {action,id}=b.dataset;if(action==='approve')approve(id,b);if(action==='reject')reject(id,b);if(action==='revoke')revoke(id,b)});
+ auth.onAuthStateChanged(async user=>{
+  if(!user){$('#loginView').classList.remove('hidden');$('#appView').classList.add('hidden');return}
+  if(ADMIN_UID==='GANTI_DENGAN_UID_ADMIN'||user.uid!==ADMIN_UID){await auth.signOut();showError('Akun ini bukan administrator yang terdaftar. Periksa ADMIN_UID di admin-access.html dan Firestore Rules.');return}
+  $('#loginView').classList.add('hidden');$('#appView').classList.remove('hidden');$('#adminEmail').textContent=user.email||'Administrator';await loadData();
+ });
+}
+try{init()}catch(e){showError(e.message||String(e))}
+</script>
+</body></html>
